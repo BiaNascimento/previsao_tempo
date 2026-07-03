@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Previsão do Tempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-logo" aria-hidden="true">
+        <img src="https://cdn.jsdelivr.net/npm/@meteocons/svg/fill/partly-cloudy-day.svg" alt="" width="36" height="36" />
+      </span>
+      <h1 class="header-title">Previsão do Tempo</h1>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="search-section" aria-label="Busca de cidade">
+      <form id="search-form" class="search-form" role="search" novalidate>
+        <label for="city-input" class="visually-hidden">Nome da cidade</label>
+        <input
+          type="text"
+          id="city-input"
+          class="search-input"
+          placeholder="Digite o nome da cidade..."
+          aria-label="Nome da cidade"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button
+          type="submit"
+          id="search-btn"
+          class="search-btn"
+          aria-label="Buscar previsão do tempo"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Buscar
+        </button>
+      </form>
+    </section>
+
+    <div id="loading" class="loading hidden" role="status" aria-live="polite" aria-label="Carregando previsão do tempo">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Buscando previsão...</p>
+    </div>
+
+    <div id="error-msg" class="error-msg hidden" role="alert" aria-live="assertive"></div>
+
+    <section id="weather-result" class="weather-result hidden" aria-label="Resultado da previsão do tempo">
+
+      <article id="current-card" class="current-card" aria-label="Tempo atual"></article>
+
+      <div class="forecast-section">
+        <h2 class="forecast-title">Próximos 5 dias</h2>
+        <div id="forecast-grid" class="forecast-grid" aria-label="Previsão dos próximos 5 dias"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Dados fornecidos por
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      · Ícones por
+      <a href="https://meteocons.com/" target="_blank" rel="noopener noreferrer">Meteocons</a>
+    </p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+
+</body>
+</html>
